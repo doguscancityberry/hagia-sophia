@@ -101,21 +101,22 @@ h2{font-size:32px;line-height:1.15;letter-spacing:-.42px;margin:0 0 14px}
 .trust{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--ink);font-weight:600}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-width:2}
-.cards{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
-.card{display:flex;align-items:center;gap:20px;padding:16px 20px;text-decoration:none;color:inherit;border-top:1px solid #eef0f3;transition:background .15s}
-.card:first-child{border-top:0}
-.card:hover{background:#fbf8ff}
-.card .b{flex:1;min-width:0}
-.card h3{font-size:17px;line-height:1.3;margin:0 0 4px}
-.card .tag{display:inline-block;margin-left:8px;background:var(--brand);color:#fff;font-family:var(--head);font-weight:800;font-size:11px;letter-spacing:.4px;padding:3px 8px;border-radius:999px;vertical-align:2px}
-.card .r{font-size:14px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{position:relative;display:flex;flex-direction:column;min-height:300px;padding:22px 20px 20px;border:1.5px solid #e2d6f7;border-radius:18px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(26,16,66,.08);transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover{border-color:var(--brand2);box-shadow:0 16px 40px rgba(92,3,204,.16);transform:translateY(-2px)}
+.card.top{border:2px solid var(--brand2)}
+.card .tag{position:absolute;top:-12px;left:18px;background:var(--brand);color:#fff;font-family:var(--head);font-weight:800;font-size:11.5px;letter-spacing:.4px;padding:4px 10px;border-radius:999px}
+.card h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+.card .r{font-size:14.5px;font-weight:700}
 .card .r em{font-style:normal;color:#8a8f9c;font-weight:400}
-.card .p{font-family:var(--head);text-align:right;font-size:13px;color:#6b7280;font-weight:700;white-space:nowrap}
+.card .feat{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #eef0f3;list-style:none;font-size:14px;color:#374151}
+.card .feat li{display:flex;align-items:center;gap:7px}
+.card .feat svg{width:16px;height:16px;stroke:#6b7280;fill:none;stroke-width:2;flex:0 0 auto}
+.card .p{margin-top:auto;padding-top:18px;font-family:var(--head);font-size:13px;color:#6b7280;font-weight:700}
 .card .p s{margin:0 4px}
-.card .p b{font-size:22px;color:var(--brand2);font-weight:800;vertical-align:-2px}
-.card .cta{flex:0 0 auto;background:var(--brand2);color:#fff;border-radius:999px;padding:10px 18px;font-family:var(--head);font-weight:800;font-size:14px;white-space:nowrap}
-.card.alt .cta{background:#fff;color:var(--brand2);border:2px solid var(--brand2);padding:8px 16px}
-@media(max-width:600px){.card{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}.card .b{flex:1 1 100%}.card .p{text-align:left;flex:1}}
+.card .p b{display:block;font-size:28px;line-height:1.1;color:var(--brand2);font-weight:800;margin-top:2px}
+.card .cta{margin-top:12px;text-align:center;background:var(--brand2);color:#fff;border-radius:12px;padding:13px;font-family:var(--head);font-weight:800;font-size:15.5px}
+@media(max-width:999px){.cards{grid-template-columns:1fr;gap:22px}.card{min-height:0}}
 
 .pick{margin-top:22px;border:1px solid var(--lav-line);background:var(--lav);border-radius:16px;overflow:hidden}
 .pick h4{margin:0;padding:14px 18px;font-size:17px;border-bottom:1px solid var(--lav-line)}
@@ -249,19 +250,25 @@ footer a{display:block;text-decoration:none;padding:3px 0}
     </div>
 
     <div class="cards">
-      <a class="card" href="https://istanbul.com/things-to-do/hagia-sophia-tickets">
-        <div class="b"><h3>Hagia Sophia Skip-the-Line Entry Ticket with Audio Guide<span class="tag">Most booked</span></h3><span class="r"><span class="star">★</span> 4.7 <em>(3,172)</em></span></div>
+      <a class="card top" href="https://istanbul.com/things-to-do/hagia-sophia-tickets"><span class="tag">Most booked</span>
+        <h3>Hagia Sophia Skip-the-Line Entry Ticket with Audio Guide</h3>
+        <span class="r"><span class="star">★</span> 4.7 <em>(3,172 reviews)</em></span>
+        <ul class="feat"><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Skip the ticket line</li><li><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z"/></svg>Audio guide</li><li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Easy cancellation</li></ul>
         <span class="p">From<s>€35</s><b>€29</b></span>
         <span class="cta">Check availability</span>
       </a>
-      <a class="card alt" href="https://istanbul.com/things-to-do/hagia-sophia-guided-tour">
-        <div class="b"><h3>Hagia Sophia Guided Tour with Skip-the-Ticket-Line Entry</h3><span class="r"><span class="star">★</span> 4.6 <em>(2,128)</em></span></div>
+      <a class="card" href="https://istanbul.com/things-to-do/hagia-sophia-guided-tour">
+        <h3>Hagia Sophia Guided Tour with Skip-the-Ticket-Line Entry</h3>
+        <span class="r"><span class="star">★</span> 4.6 <em>(2,128 reviews)</em></span>
+        <ul class="feat"><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Skip the ticket line</li><li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/></svg>Live guide</li><li><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z"/></svg>Audio guide</li><li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Easy cancellation</li></ul>
         <span class="p">From<s>€45</s><b>€35</b></span>
         <span class="cta">Check availability</span>
       </a>
-      <a class="card alt" href="https://istanbul.com/things-to-do/hagia-sophia-history-experience-museum-ticket">
-        <div class="b"><h3>Hagia Sophia History and Experience Museum</h3><span class="r"><span class="star">★</span> 4.8 <em>(112)</em></span></div>
-        <span class="p">From <b>€25</b></span>
+      <a class="card" href="https://istanbul.com/things-to-do/hagia-sophia-history-experience-museum-ticket">
+        <h3>Hagia Sophia History and Experience Museum</h3>
+        <span class="r"><span class="star">★</span> 4.8 <em>(112 reviews)</em></span>
+        <ul class="feat"><li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Skip the ticket line</li><li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Easy cancellation</li></ul>
+        <span class="p">From<b>€25</b></span>
         <span class="cta">Check availability</span>
       </a>
     </div>
